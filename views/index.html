@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perusahaan Kita - Profil</title>
+  <meta name="description" content="Company profile modern, responsif, cepat dengan Tailwind CSS dan Node.js" />
+  <link rel="icon" href="/public/favicon.ico" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/public/styles.css" />
+  <style>
+    :root { --bg: #ffffff; --card: #f8fafc; --accent: #3b82f6; --accent2: #60a5fa; --text: #1e293b; --text-light: #64748b; }
+    body { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f0f9ff 100%); color: var(--text); }
+    .glass { background: rgba(255,255,255,0.8); backdrop-filter: blur(10px); border: 1px solid rgba(59,130,246,0.1); }
+    .accent-text { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  </style>
+  <!-- Tailwind base is compiled into /public/styles.css -->
+  <!-- Minimal critical CSS above for nicer first paint -->
+  <script>
+    // dynamic palette and content loader
+    async function loadHome(){
+      try{
+        const res = await fetch('/api/home');
+        const data = await res.json();
+        if(data.accent){
+          document.documentElement.style.setProperty('--accent', data.accent);
+        }
+        document.getElementById('badgeText') && (document.getElementById('badgeText').textContent = data.badge || '');
+        document.getElementById('titleText') && (document.getElementById('titleText').innerHTML = (data.title||'').replace('Solusi Digital Terintegrasi', '<span class=\"accent-text\">Solusi Digital Terintegrasi</span>'));
+        document.getElementById('descText') && (document.getElementById('descText').textContent = data.description || '');
+        const cta = document.getElementById('ctaPrimary');
+        if(cta && data.cta){ cta.textContent = data.cta.text || 'Hubungi'; cta.href = data.cta.href || '#'; }
+        const hero = document.getElementById('heroImage');
+        if(hero && data.heroImage){ hero.src = data.heroImage; }
+      }catch(e){ /* ignore for static fallback */ }
+    }
+    window.addEventListener('DOMContentLoaded', loadHome);
+  </script>
+</head>
+<body class="antialiased">
+  <!-- Header logo only -->
+  <header class="w-full">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-4 lg:py-5 flex items-center justify-center">
+      <a href="#" class="inline-flex items-center gap-2.5" aria-label="Kembali ke atas">
+        <img src="/public/assets/logo.svg" alt="Perusahaan Kita" class="h-8 w-8 md:h-9 md:w-9" />
+        <span class="sr-only">Perusahaan Kita</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-10 md:pt-16 lg:pt-20 pb-10 md:pb-12">
+    <div class="grid md:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="md:col-span-7 lg:col-span-6 text-center md:text-left">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] md:text-xs glass">
+          <span class="w-2 h-2 rounded-full bg-blue-400"></span> <span id="badgeText">Kami siap membantu transformasi digital Anda</span>
+        </div>
+        <h1 id="titleText" class="mt-4 md:mt-5 text-3xl sm:text-4xl lg:text-6xl font-extrabold leading-tight tracking-tight">
+          <span class="accent-text">Solusi Digital Terintegrasi</span> untuk Bisnis yang Berkembang
+        </h1>
+        <p id="descText" class="mt-4 md:mt-5 text-slate-600 text-base md:text-lg max-w-prose">
+          Kami menggabungkan desain, teknologi, dan strategi untuk membangun produk digital yang cepat, aman, dan berkelanjutan.
+        </p>
+        <div class="mt-6 md:mt-7 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+          <a id="ctaPrimary" href="#kontak" class="px-5 py-3 rounded-lg bg-blue-500 hover:bg-blue-400 text-white font-medium text-center shadow-sm">Konsultasi Gratis</a>
+          <a href="#portofolio" class="px-5 py-3 rounded-lg glass text-slate-700 font-medium text-center border border-blue-200">Lihat Portofolio</a>
+        </div>
+      </div>
+      <div class="md:col-span-5 lg:col-span-6 order-first md:order-none">
+        <div class="relative">
+          <div class="absolute inset-0 -z-10 blur-3xl bg-blue-500/20 rounded-full"></div>
+          <div class="rounded-2xl glass p-8 md:p-12 text-center">
+            <div class="text-6xl md:text-8xl mb-4">🚀</div>
+            <h3 class="text-xl md:text-2xl font-semibold text-slate-700 mb-2">Teknologi Terdepan</h3>
+            <p class="text-slate-600">Solusi digital yang inovatif dan terpercaya</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="h-px w-full bg-blue-200/30"></div></div>
+
+  <!-- Layanan -->
+  <section id="layanan" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Layanan Kami</h2>
+    <p class="mt-3 text-slate-600 max-w-prose">Dari ide hingga produksi, kami mendampingi setiap tahap.</p>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      <div class="glass rounded-xl p-6 transition-transform hover:-translate-y-0.5">
+        <div class="w-10 h-10 rounded-lg bg-blue-500/20 grid place-items-center text-blue-600">🎨</div>
+        <h3 class="mt-4 font-semibold tracking-tight">Desain UI/UX</h3>
+        <p class="mt-2 text-sm text-slate-600">Desain yang berpusat pada pengguna dengan fokus pada hasil bisnis.</p>
+      </div>
+      <div class="glass rounded-xl p-6 transition-transform hover:-translate-y-0.5">
+        <div class="w-10 h-10 rounded-lg bg-blue-500/20 grid place-items-center text-blue-600">💻</div>
+        <h3 class="mt-4 font-semibold tracking-tight">Frontend Development</h3>
+        <p class="mt-2 text-sm text-slate-600">Antarmuka cepat, responsif, dan mudah di-maintain dengan Tailwind.</p>
+      </div>
+      <div class="glass rounded-xl p-6 transition-transform hover:-translate-y-0.5">
+        <div class="w-10 h-10 rounded-lg bg-blue-500/20 grid place-items-center text-blue-600">⚙️</div>
+        <h3 class="mt-4 font-semibold tracking-tight">Backend & API</h3>
+        <p class="mt-2 text-sm text-slate-600">Arsitektur Node.js aman, skalabel, dan observability siap.</p>
+      </div>
+    </div>
+  </section>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="h-px w-full bg-blue-200/30"></div></div>
+
+  <!-- Tentang -->
+  <section id="tentang" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Tentang Perusahaan</h2>
+        <p class="mt-3 text-slate-600 max-w-prose">
+          Kami adalah tim multidisiplin yang berpengalaman membangun solusi digital untuk startup
+          dan perusahaan. Fokus kami adalah kualitas, kolaborasi, dan dampak nyata.
+        </p>
+        <ul class="mt-5 grid grid-cols-2 gap-2.5 md:gap-3 text-sm">
+          <li class="glass rounded-lg px-4 py-3">10+ Tahun Pengalaman</li>
+          <li class="glass rounded-lg px-4 py-3">50+ Proyek Selesai</li>
+          <li class="glass rounded-lg px-4 py-3">Tim Agile</li>
+          <li class="glass rounded-lg px-4 py-3">Dukungan End-to-End</li>
+        </ul>
+      </div>
+      <div class="glass rounded-2xl p-5 md:p-6">
+        <div class="aspect-video md:aspect-[16/10] w-full rounded-xl bg-blue-50 grid place-items-center text-slate-600 text-sm md:text-base">
+          <div class="text-center">
+            <div class="text-4xl mb-2">📹</div>
+            <div>Video Profil Perusahaan</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><div class="h-px w-full bg-blue-200/30"></div></div>
+
+  <!-- Portofolio -->
+  <section id="portofolio" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <h2 class="text-2xl md:text-3xl font-bold tracking-tight">Portofolio</h2>
+    <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6">
+      <div class="group block glass rounded-xl p-6 hover:shadow-lg transition-shadow">
+        <div class="text-4xl mb-4 text-center">📱</div>
+        <div class="font-medium text-center">Aplikasi Manajemen Tugas</div>
+        <div class="text-sm text-slate-600 text-center mt-2">Next.js, Node.js, PostgreSQL</div>
+      </div>
+      <div class="group block glass rounded-xl p-6 hover:shadow-lg transition-shadow">
+        <div class="text-4xl mb-4 text-center">🚚</div>
+        <div class="font-medium text-center">Website Company Transport</div>
+        <div class="text-sm text-slate-600 text-center mt-2">Astro, Tailwind CSS</div>
+      </div>
+      <div class="group block glass rounded-xl p-6 hover:shadow-lg transition-shadow">
+        <div class="text-4xl mb-4 text-center">📊</div>
+        <div class="font-medium text-center">Dashboard Analitik</div>
+        <div class="text-sm text-slate-600 text-center mt-2">React, D3.js</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <div class="glass rounded-2xl p-6 md:p-8 lg:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h3 class="text-lg md:text-2xl font-semibold tracking-tight">Siap memulai proyek Anda?</h3>
+        <p class="text-slate-600 mt-2 max-w-prose">Hubungi kami untuk konsultasi gratis dan penawaran terbaik.</p>
+      </div>
+      <a href="#kontak" class="px-5 py-3 rounded-lg bg-blue-500 hover:bg-blue-400 text-white font-medium shadow-sm">Hubungi Kami</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="kontak" class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-10 md:pb-12">
+    <div class="grid md:grid-cols-3 gap-6 md:gap-8 glass rounded-2xl p-6 md:p-8">
+      <div>
+        <div class="inline-flex items-center gap-2">
+          <img src="/public/assets/logo.svg" alt="Logo" class="h-7 w-7 md:h-8 md:w-8" />
+          <span class="font-semibold tracking-tight">Perusahaan Kita</span>
+        </div>
+        <p class="text-slate-600 mt-3 text-sm">Membangun produk digital yang berdampak.</p>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Kontak</div>
+        <ul class="text-sm text-slate-600">
+          <li>Email: halo@perusahaankita.co</li>
+          <li>Telepon: +62 812-3456-7890</li>
+          <li>Alamat: Jakarta, Indonesia</li>
+        </ul>
+      </div>
+      <div>
+        <div class="font-semibold mb-2">Ikuti Kami</div>
+        <div class="flex gap-3 text-slate-600">
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+          <a href="#">X</a>
+        </div>
+      </div>
+    </div>
+    <div class="mt-4 flex justify-center">
+      <a href="/admin" class="text-xs glass px-3 py-1.5 rounded-lg">Admin</a>
+    </div>
+    <p class="text-center text-xs text-slate-500 mt-4">© <span id="year"></span> Perusahaan Kita. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    const btn = document.querySelector('button[aria-label="Toggle menu"]');
+    btn && btn.addEventListener('click', function(){ this.setAttribute('aria-expanded', this.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); });
+  </script>
+  
+</body>
+</html>
+

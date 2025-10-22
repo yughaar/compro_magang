@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin - Kelola Konten Home</title>
+  <link rel="stylesheet" href="/public/styles.css" />
+  <style>
+    body{font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif}
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <main class="max-w-3xl mx-auto p-6">
+    <h1 class="text-2xl font-semibold">Kelola Konten Home</h1>
+    <p class="text-slate-600 mt-1">Simpan untuk memperbarui konten di halaman utama.</p>
+
+    <form id="form" class="mt-6 grid gap-5">
+      <div>
+        <label class="block text-sm font-medium">Badge</label>
+        <input id="badge" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="Teks badge" />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Judul</label>
+        <textarea id="title" rows="2" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Deskripsi</label>
+        <textarea id="description" rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2"></textarea>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Tautan Tombol Utama (teks, url)</label>
+        <div class="mt-1 grid grid-cols-1 md:grid-cols-2 gap-3">
+          <input id="ctaText" class="rounded-lg border border-slate-300 px-3 py-2" placeholder="Teks tombol" />
+          <input id="ctaHref" class="rounded-lg border border-slate-300 px-3 py-2" placeholder="/kontak" />
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Gambar Hero URL</label>
+        <input id="heroImage" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2" placeholder="https://..." />
+      </div>
+      <div>
+        <label class="block text-sm font-medium">Warna Aksen (hex)</label>
+        <input id="accent" class="mt-1 w-40 rounded-lg border border-slate-300 px-3 py-2" placeholder="#6366f1" />
+      </div>
+
+      <button type="submit" class="w-full md:w-auto px-4 py-2 rounded-lg bg-indigo-600 text-white">Simpan</button>
+    </form>
+
+    <div id="message" class="hidden mt-4 text-sm"></div>
+  </main>
+
+  <script>
+    async function load(){
+      const res = await fetch('/api/home');
+      const data = await res.json();
+      document.getElementById('badge').value = data.badge || '';
+      document.getElementById('title').value = data.title || '';
+      document.getElementById('description').value = data.description || '';
+      document.getElementById('ctaText').value = (data.cta && data.cta.text) || '';
+      document.getElementById('ctaHref').value = (data.cta && data.cta.href) || '';
+      document.getElementById('heroImage').value = data.heroImage || '';
+      document.getElementById('accent').value = data.accent || '';
+    }
+    document.getElementById('form').addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      const payload = {
+        badge: document.getElementById('badge').value,
+        title: document.getElementById('title').value,
+        description: document.getElementById('description').value,
+        cta: { text: document.getElementById('ctaText').value, href: document.getElementById('ctaHref').value },
+        heroImage: document.getElementById('heroImage').value,
+        accent: document.getElementById('accent').value
+      };
+      const res = await fetch('/api/home', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)});
+      const ok = (await res.json()).ok;
+      const msg = document.getElementById('message');
+      msg.classList.remove('hidden');
+      msg.textContent = ok ? 'Tersimpan.' : 'Gagal menyimpan.';
+    });
+    load();
+  </script>
+</body>
+</html>
+

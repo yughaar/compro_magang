@@ -1,0 +1,36 @@
+{
+  "name": "compro-magang",
+  "version": "1.0.0",
+  "description": "Company profile website with Node.js (Express) and Tailwind CSS",
+  "main": "src/server.js",
+  "scripts": {
+    "dev:css": "tailwindcss -i ./src/styles/input.css -o ./public/styles.css --watch",
+    "build:css": "rimraf ./public/styles.css && tailwindcss -i ./src/styles/input.css -o ./public/styles.css --minify",
+    "dev": "concurrently \"npm run dev:css\" \"nodemon src/server.js\"",
+    "start": "node src/server.js",
+    "clean": "rimraf ./public/styles.css",
+    "test": "echo \"No tests yet\" && exit 0"
+  },
+  "keywords": [
+    "express",
+    "tailwindcss",
+    "company-profile"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.14",
+    "autoprefixer": "^10.4.21",
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "postcss": "^8.5.6",
+    "rimraf": "^6.0.1",
+    "tailwindcss": "^4.1.14"
+  }
+}
